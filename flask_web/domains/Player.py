@@ -21,3 +21,8 @@ class Player:
 
     def add_victory(self):
         self.victory_count += 1
+
+    def reset(self):
+        # Put the player back at the start. Keep victory_count.
+        self.position = 0
+        self.lose_a_turn_flag = False

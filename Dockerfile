@@ -1,4 +1,4 @@
-FROM python:3.7-alpine
+FROM python:3.14-alpine
 
 # We copy just the requirements.txt first to leverage Docker cache
 COPY ./requirements.txt /app/requirements.txt
@@ -9,6 +9,11 @@ RUN pip install -r requirements.txt
 
 COPY . /app
 
-ENTRYPOINT [ "python" ]
+# The app needs no root rights.
+RUN adduser -D candyland
+USER candyland
 
-CMD [ "./app.py" ]
+EXPOSE 5000
+
+# gunicorn serves the app in the container. The debug server in app.py is for a local run.
+CMD [ "gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app" ]
