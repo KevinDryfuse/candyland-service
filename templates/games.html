@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ "{:,}".format(games) }} {% if games == 1 %}game{% else %}games{% endif %} | Candy Land Simulator{% endblock %}
+
+{% block body_class %}wide{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <p class="kicker">Games {{ "{:,}".format(first_seed) }} to {{ "{:,}".format(last_seed) }}</p>
+  <h1>{{ "{:,}".format(games) }} {% if games == 1 %}game{% else %}games{% endif %}.</h1>
+  {# static/js/games.js plays the games and writes the status here. #}
+  <p class="lede" id="status">Shuffling.</p>
+  <div class="progress" id="progress" role="progressbar" aria-label="Games played" aria-valuemin="0" aria-valuemax="{{ games }}" aria-valuenow="0"><span></span></div>
+  <noscript><p class="error">This page needs JavaScript to play the games.</p></noscript>
+  <nav class="actions" aria-label="What next">
+    <button class="button primary" type="button" id="toggle" hidden>Stop</button>
+    <a class="button" id="again" href="{{ url_for('more_than_one_game', players=players, games=games) }}">Play {{ "{:,}".format(games) }} more</a>
+    <a class="button" href="{{ url_for('single_game', players=players) }}">Play one game</a>
+    <a class="button quiet" href="{{ url_for('start', players=players) }}">Change players</a>
+  </nav>
+  <div class="picker">
+    <p class="picker-title" id="picker-title">How many games?</p>
+    <ul class="choices" aria-labelledby="picker-title">
+      {% for choice in choices %}
+      <li><a class="chip{% if choice == games %} current{% endif %}" href="{{ url_for('more_than_one_game', players=players, games=choice) }}"{% if choice == games %} aria-current="true"{% endif %}>{{ "{:,}".format(choice) }}</a></li>
+      {% endfor %}
+    </ul>
+    <form class="custom" action="{{ url_for('games_start', players=players) }}" method="get">
+      <label class="visually-hidden" for="games">Another number of games</label>
+      <input id="games" name="games" type="number" min="1" max="{{ max_games }}" placeholder="Another number" inputmode="numeric" required>
+      <button class="button compact" type="submit">Go</button>
+    </form>
+  </div>
+</section>
+
+<div class="below charts">
+  <section class="card" aria-labelledby="seats-title">
+    <h2 id="seats-title">Who wins, by seat</h2>
+    <p class="card-sub">Share of the games that each seat won.</p>
+    {# static/js/games.js draws both charts. Each table holds the same numbers as its chart. #}
+    <div class="chart-holder" id="seat-chart"></div>
+    <details class="table-view">
+      <summary>Show the numbers</summary>
+      <div class="table-scroll">
+        <table id="seat-table">
+          <thead>
+            <tr><th scope="col">Seat</th><th scope="col">Player</th><th scope="col">Wins</th><th scope="col">Share</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="rounds-title">
+    <h2 id="rounds-title">How long a game lasts</h2>
+    <p class="card-sub">Share of the games that ended in each round.</p>
+    <div class="chart-holder" id="rounds-chart"></div>
+    <details class="table-view">
+      <summary>Show the numbers</summary>
+      <div class="table-scroll">
+        <table id="rounds-table">
+          <thead>
+            <tr><th scope="col">Round</th><th scope="col">Games</th><th scope="col">Share</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="numbers-title">
+  <h2 class="visually-hidden" id="numbers-title">The numbers</h2>
+  <ul class="moments four">
+    <li class="moment">
+      <p class="moment-label">Half are over in</p>
+      <p class="moment-value"><span id="median-rounds">&ndash;</span> <span class="moment-unit">rounds</span></p>
+      <p class="moment-text">Half the games took this many rounds or fewer.</p>
+    </li>
+    <li class="moment">
+      <p class="moment-label">Longest game</p>
+      <p class="moment-value"><span id="longest-rounds">&ndash;</span> <span class="moment-unit">rounds</span></p>
+      <p class="moment-text" id="longest-game"></p>
+      <a class="button watch" id="longest-watch" href="{{ url_for('single_game', players=players) }}" hidden>Watch it</a>
+    </li>
+    <li class="moment">
+      <p class="moment-label">Shortest game</p>
+      <p class="moment-value"><span id="shortest-rounds">&ndash;</span> <span class="moment-unit">rounds</span></p>
+      <p class="moment-text" id="shortest-game"></p>
+      <a class="button watch" id="shortest-watch" href="{{ url_for('single_game', players=players) }}" hidden>Watch it</a>
+    </li>
+    <li class="moment">
+      <p class="moment-label">Speed</p>
+      <p class="moment-value"><span id="speed">&ndash;</span></p>
+      <p class="moment-text">Games a second.</p>
+    </li>
+  </ul>
+
+  <form class="watch-any" action="{{ url_for('single_game', players=players) }}" method="get">
+    <label for="game">Every game has a number. Type one to watch that game.</label>
+    <div class="watch-any-row">
+      <input id="game" name="game" type="number" min="1" max="{{ max_seed }}" value="{{ first_seed }}" inputmode="numeric" required>
+      <button class="button compact" type="submit">Watch</button>
+    </div>
+  </form>
+</section>
+
+<script id="games-data" type="application/json">{{ games_data|tojson }}</script>
+<script src="{{ url_for('static', filename='js/games.js') }}" defer></script>
+{% endblock %}

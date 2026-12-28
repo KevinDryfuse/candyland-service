@@ -30,3 +30,12 @@ class Space:
             space_info = self.color.value
 
         return space_info
+
+    def to_dict(self):
+        # The name of the character stays out. The page draws a character space as a plain shape.
+        return {
+            'type': self.space_type.value,
+            'color': self.color.value,
+            'skip_ahead': self.skip_ahead,
+            'lose_a_turn': self.lose_a_turn,
+        }

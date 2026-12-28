@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="intro">
+  <h1>Get the game over instantly.</h1>
+  <p class="lede">Nobody makes a choice in Candy Land. The cards decide all of it, so the computer can play the whole game for you. Who's playing?</p>
+</section>
+
+<form class="card" action="{{ url_for('play') }}" method="get">
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% endif %}
+  <ol class="seats">
+    {% for seat in seats %}
+    <li class="seat">
+      <label for="player{{ seat.number }}">
+        <span class="piece" aria-hidden="true">{{ seat.number }}</span>
+        <span class="seat-label">{{ seat.label }}</span>
+      </label>
+      <input id="player{{ seat.number }}" name="player{{ seat.number }}" type="text" value="{{ seat.name }}"
+             placeholder="Empty seat" maxlength="{{ max_name_length }}" autocomplete="off" autocapitalize="words" spellcheck="false">
+    </li>
+    {% endfor %}
+  </ol>
+  <button class="button primary wide" type="submit">Play</button>
+  <button class="button wide second" type="submit" name="games" value="{{ default_games }}">Play {{ "{:,}".format(default_games) }} games</button>
+  <p class="hint">Two to four players. Leave a seat empty to skip it.</p>
+</form>
+{% endblock %}

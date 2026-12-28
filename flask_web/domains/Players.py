@@ -32,3 +32,7 @@ class Players:
 
     def get_player(self, player_iterator):
         return self.players[player_iterator]
+
+    def reset(self):
+        for player in self.players:
+            player.reset()

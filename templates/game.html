@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ winner }} wins | Candy Land Simulator{% endblock %}
+
+{% block body_class %}wide{% endblock %}
+
+{# Say where a position is on the track. #}
+{% macro place(position) -%}
+  {%- if position == 0 -%}the start
+  {%- elif position >= number_of_spaces -%}the finish
+  {%- else -%}space {{ position }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<section class="intro">
+  <p class="kicker">Game {{ "{:,}".format(seed) }}</p>
+  <h1><span class="winner">{{ winner }}</span> wins.</h1>
+  <p class="lede">It took {{ rounds }} rounds. {{ winner }} went {{ seat_name }}.</p>
+  <nav class="actions" aria-label="What next">
+    <a class="button primary" href="{{ url_for('single_game', players=players) }}">Play again</a>
+    <a class="button" href="{{ url_for('single_game', players=swapped_players, game=seed) }}">Same cards, swap seats</a>
+    <a class="button" href="{{ url_for('more_than_one_game', players=players, games=default_games) }}">Play {{ "{:,}".format(default_games) }} games</a>
+    <a class="button quiet" href="{{ url_for('start', players=players) }}">Change players</a>
+  </nav>
+  <p class="hint">Swapping seats deals the exact same cards with everybody moved over one seat. The {{ seat_name }} seat wins again, whoever is sitting in it.</p>
+</section>
+
+{# static/js/replay.js draws the replay here. The section stays hidden without JavaScript. #}
+<section class="card replay" id="replay" aria-labelledby="replay-title" hidden>
+  <h2 class="visually-hidden" id="replay-title">Replay</h2>
+  <div class="now">
+    <div class="card-face none"></div>
+    <div class="now-text">
+      <p class="now-kicker"></p>
+      <p class="now-line"></p>
+    </div>
+  </div>
+  <div class="track-holder"></div>
+  <div class="replay-controls">
+    <button class="button primary" type="button" data-action="toggle">Watch the replay</button>
+    <button class="button compact" type="button" data-action="back" aria-label="Back one move">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h2.5v14H4zM17 3v14L7.5 10z"/></svg>
+    </button>
+    <button class="button compact" type="button" data-action="next" aria-label="Forward one move">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3H16v14h-2.5zM3 3v14l9.5-7z"/></svg>
+    </button>
+    <button class="button compact" type="button" data-action="speed" aria-label="Speed">
+      <span class="speed-value">2&times;</span><span class="wide-only">&nbsp;speed</span>
+    </button>
+    <button class="button compact" type="button" data-action="end" aria-label="Skip to the end">
+      <svg class="narrow-only" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 3H18v14h-2.5zM2 3v14l6.5-7zM8.5 3v14l6.5-7z"/></svg>
+      <span class="wide-only">Skip to the end</span>
+    </button>
+  </div>
+  <div class="scrub-row">
+    <input class="scrub" type="range" min="0" max="1" value="1" step="1" aria-label="Move">
+    <span class="move-count"></span>
+  </div>
+  <ul class="legend">
+    <li>
+      <svg class="legend-icon" viewBox="-20 -20 40 40" aria-hidden="true"><rect class="space orange" x="-20" y="-20" width="40" height="40" rx="8"/><path class="mark-line" d="M-9 -8L-1 0L-9 8M1 -8L9 0L1 8"/></svg>
+      Shortcut
+    </li>
+    <li>
+      <svg class="legend-icon" viewBox="-20 -20 40 40" aria-hidden="true"><rect class="space red" x="-20" y="-20" width="40" height="40" rx="8"/><rect class="mark" x="-8" y="-9" width="6" height="18" rx="2"/><rect class="mark" x="2" y="-9" width="6" height="18" rx="2"/></svg>
+      Lose a turn
+    </li>
+    <li>
+      <svg class="legend-icon" viewBox="-20 -20 40 40" aria-hidden="true"><rect class="space character" x="-19" y="-19" width="38" height="38" rx="8"/><path class="shape" d="M0 -11.5L11.5 0L0 11.5L-11.5 0Z"/></svg>
+      Picture space
+    </li>
+  </ul>
+</section>
+
+<section class="card race" aria-labelledby="race-title">
+  <h2 id="race-title">The race, round by round</h2>
+  <p class="card-sub">Where everybody stood after each round. Up is closer to the finish.</p>
+  {# static/js/chart.js draws the line chart here. The table below holds the same numbers. #}
+  <div class="chart-holder" id="chart"></div>
+  <details class="table-view">
+    <summary>Show the numbers</summary>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Round</th>
+          {% for player in standings %}
+          <th scope="col">{{ player.name }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for round_number in range(rounds + 1) %}
+        <tr>
+          <th scope="row">{% if round_number == 0 %}Start{% else %}{{ round_number }}{% endif %}</th>
+          {% for seat_positions in positions_by_round %}
+          <td>{% if seat_positions[round_number] >= number_of_spaces %}Finish{% else %}{{ seat_positions[round_number] }}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+
+<div class="below">
+  <section class="card" aria-labelledby="moments-title">
+    <h2 id="moments-title">What decided it</h2>
+    <ul class="moments">
+      <li class="moment">
+        <p class="moment-label">Biggest jump</p>
+        {% if biggest_jump %}
+        <p class="moment-value">+{{ biggest_jump.spaces }}</p>
+        <p class="moment-text">
+          {% if biggest_jump.how == 'skip_ahead' %}
+          {{ biggest_jump.name }} landed on a shortcut in round {{ biggest_jump.round }} and went from {{ place(biggest_jump.start) }} to {{ place(biggest_jump.end) }}.
+          {% elif biggest_jump.how == 'character' %}
+          {{ biggest_jump.name }} drew a picture card in round {{ biggest_jump.round }} and jumped from {{ place(biggest_jump.start) }} to {{ place(biggest_jump.end) }}.
+          {% else %}
+          {{ biggest_jump.name }} went from {{ place(biggest_jump.start) }} to {{ place(biggest_jump.end) }} on one card in round {{ biggest_jump.round }}.
+          {% endif %}
+        </p>
+        {# static/js/replay.js shows this button. data-move is the index of the move in the log. #}
+        <button class="button watch" type="button" data-move="{{ biggest_jump.move }}" hidden>Watch it</button>
+        {% else %}
+        <p class="moment-value">0</p>
+        <p class="moment-text">Nobody moved.</p>
+        {% endif %}
+      </li>
+      <li class="moment">
+        <p class="moment-label">Biggest fall</p>
+        {% if biggest_fall %}
+        <p class="moment-value">&minus;{{ biggest_fall.spaces }}</p>
+        <p class="moment-text">{{ biggest_fall.name }} drew a picture card in round {{ biggest_fall.round }} and got sent back from {{ place(biggest_fall.start) }} to {{ place(biggest_fall.end) }}.</p>
+        <button class="button watch" type="button" data-move="{{ biggest_fall.move }}" hidden>Watch it</button>
+        {% else %}
+        <p class="moment-value">0</p>
+        <p class="moment-text">Nobody got sent back this game.</p>
+        {% endif %}
+      </li>
+      <li class="moment">
+        <p class="moment-label">Turns lost</p>
+        <p class="moment-value">{{ lost_turns|sum(attribute='turns') }}</p>
+        <p class="moment-text">
+          {% for player in lost_turns %}
+          {{ player.name }} sat out {{ player.turns }} {% if player.turns == 1 %}turn{% else %}turns{% endif %}.
+          {% else %}
+          Nobody lost a turn.
+          {% endfor %}
+        </p>
+      </li>
+      <li class="moment">
+        <p class="moment-label">Most rounds in front</p>
+        <p class="moment-value">{{ in_front.rounds }} <span class="moment-unit">of {{ rounds }}</span></p>
+        <p class="moment-text">
+          {% if in_front.won %}
+          {{ in_front.name }} led after {{ in_front.rounds }} of the {{ rounds }} rounds.
+          {% else %}
+          {{ in_front.name }} led after {{ in_front.rounds }} of the {{ rounds }} rounds and still lost.
+          {% endif %}
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="standings-title">
+    <div class="card-head">
+      <h2 id="standings-title">How far everybody got</h2>
+      <span class="axis-end">Finish</span>
+    </div>
+    <ol class="standings">
+      {% for player in standings %}
+      <li class="standing{% if player.won %} won{% endif %}">
+        <span class="piece" aria-hidden="true">{{ player.seat }}</span>
+        <span class="standing-name">{{ player.name }}</span>
+        <span class="bar"><span class="bar-fill" style="width: {{ player.percent }}%"></span></span>
+        <span class="standing-value">{% if player.won %}Won{% else %}{{ player.position }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="hint">The track has {{ number_of_spaces }} spaces. Each number is the space that player ended on.</p>
+  </section>
+</div>
+
+<script id="game-data" type="application/json">{{ game_data|tojson }}</script>
+<script src="{{ url_for('static', filename='js/replay.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}" defer></script>
+{% endblock %}

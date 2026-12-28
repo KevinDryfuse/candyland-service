@@ -1,0 +1,1200 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --surface: #0a0f17;
+  --panel: #0f1622;
+  --line: #243044;
+  --grid: #1b2433;
+  --ink: #edf1f5;
+  --muted: #9aa9b8;
+  --accent: #d08f3a;
+  --context: #566375;
+
+  /* The six colors of the track. */
+  --red: #e5484d;
+  --orange: #f2872f;
+  --yellow: #f5cc3d;
+  --green: #3fb56f;
+  --blue: #3d8bf0;
+  --purple: #9a6ae0;
+  /* Character spaces and character cards. */
+  --slate: #2a3648;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 450;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* A class that sets display must not show a hidden element. */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Page frame */
+
+.top,
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.top {
+  padding-top: 22px;
+}
+
+/* The result page is wide. The track needs the room. */
+.wide .top,
+.wide .page {
+  max-width: 1088px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  padding-top: 44px;
+  padding-bottom: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.brand-mark i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+}
+
+.brand-mark i:nth-child(1) { background: var(--red); }
+.brand-mark i:nth-child(2) { background: var(--orange); }
+.brand-mark i:nth-child(3) { background: var(--yellow); }
+.brand-mark i:nth-child(4) { background: var(--green); }
+.brand-mark i:nth-child(5) { background: var(--blue); }
+.brand-mark i:nth-child(6) { background: var(--purple); }
+
+.brand-name {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Words */
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.kicker {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 7.2vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.winner {
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 34em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.hint {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Card */
+
+.card {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--grid);
+  border-radius: 18px;
+}
+
+.card-sub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.axis-end {
+  /* The label ends at the dashed line. 4em here equals the 3.2em value column. */
+  margin-right: calc(4em + 12px);
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+/* A piece is the numbered disc of a seat. */
+
+.piece.small {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+.piece {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Start page */
+
+.seats {
+  display: grid;
+  gap: 14px;
+}
+
+.seat {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.seat label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seat-label {
+  font-weight: 600;
+}
+
+input[type='text'],
+input[type='number'] {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+}
+
+input[type='text']::placeholder,
+input[type='number']::placeholder {
+  color: var(--context);
+  opacity: 1;
+}
+
+input[type='text']:focus-visible,
+input[type='number']:focus-visible {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.button:hover {
+  background: var(--grid);
+  border-color: var(--context);
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.button.primary:hover {
+  background: #dfa04b;
+  border-color: #dfa04b;
+}
+
+.button.quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.button.compact {
+  min-height: 46px;
+  padding: 0 16px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button:disabled:hover {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* A control shows words on a wide screen and an icon on a phone. */
+.narrow-only {
+  display: none;
+}
+
+.button.wide {
+  width: 100%;
+  margin-top: 22px;
+  font-size: 1.1rem;
+}
+
+/* The second button of the start page sits close under the first. */
+.button.wide.second {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Result page: one bar for each player. The dashed line on the right is the finish. */
+
+.standings {
+  display: grid;
+  gap: 14px;
+}
+
+.standing {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 9em) 1fr 3.2em;
+  align-items: center;
+  gap: 12px;
+}
+
+.standing-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  height: 28px;
+  border-right: 2px dashed var(--muted);
+  background: linear-gradient(var(--grid), var(--grid)) left center / 100% 1px no-repeat;
+}
+
+.bar-fill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: 16px;
+  min-width: 4px;
+  background: var(--context);
+  border-radius: 0 4px 4px 0;
+}
+
+.standing-value {
+  color: var(--muted);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.standing.won .bar-fill {
+  background: var(--accent);
+}
+
+.standing.won .standing-value {
+  color: var(--ink);
+}
+
+/* Result page: the moments and the standings sit side by side under the chart. */
+
+.intro .hint {
+  max-width: 46em;
+}
+
+.below {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+/* Line chart: the position of every player after each round. */
+
+.race {
+  margin-bottom: 24px;
+}
+
+.chart-holder {
+  position: relative;
+  margin-top: 10px;
+}
+
+.chart {
+  display: block;
+  overflow: visible;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.chart .grid-line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+/* The finish. A reference line is dashed. A grid line is not. */
+.chart .reference {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.chart .tick {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart .tick.strong {
+  font-weight: 650;
+}
+
+/* The line of the winner has the accent color. The other lines are gray. */
+.chart .series {
+  fill: none;
+  stroke: var(--context);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart .series.winner {
+  stroke: var(--accent);
+}
+
+/* The ring in the color of the card keeps a dot clear of the lines under it. */
+.chart .dot {
+  fill: var(--context);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.chart .dot.winner {
+  fill: var(--accent);
+}
+
+.chart .leader {
+  fill: none;
+  stroke: var(--context);
+  stroke-width: 1;
+}
+
+.chart .label-piece {
+  fill: var(--ink);
+}
+
+.chart .label-number {
+  fill: var(--surface);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.chart .label-name {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chart .label-name.winner,
+.chart .label-name.strong {
+  fill: var(--ink);
+}
+
+/* A bar has the context color. The bar that the chart is about has the accent color. */
+.chart .bar {
+  fill: var(--context);
+}
+
+.chart .bar.accent {
+  fill: var(--accent);
+}
+
+/* The bar under the pointer gets lighter. */
+.chart .bar.lift {
+  fill: #6f7d90;
+}
+
+.chart .bar.accent.lift {
+  fill: #e6ab5a;
+}
+
+/* The outline in the color of the card keeps the dashed line out of the numbers. */
+.chart .bar-value {
+  fill: var(--ink);
+  stroke: var(--panel);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A finger that moves up or down scrolls the page. */
+.chart.live {
+  touch-action: pan-y;
+}
+
+.chart .crosshair {
+  stroke: var(--context);
+  stroke-width: 1;
+}
+
+/* A finger that moves up or down scrolls the page. Left and right moves the crosshair. */
+.chart .hit {
+  fill: transparent;
+  touch-action: pan-y;
+}
+
+/* A narrow chart shows the names under the chart, not at the line ends. */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The numbers for the round under the crosshair. */
+.chart-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.tip-title {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.tip-row {
+  display: grid;
+  grid-template-columns: 14px 3.4em auto;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* A row with no line key: the number and its name. */
+.tip-row.plain {
+  grid-template-columns: 4.6em auto;
+}
+
+.tip-key {
+  height: 2px;
+  background: var(--context);
+  border-radius: 1px;
+}
+
+.tip-key.winner {
+  background: var(--accent);
+}
+
+.tip-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tip-name {
+  color: var(--muted);
+}
+
+/* The same numbers as the chart, as a table. */
+.table-view {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.table-view summary {
+  width: fit-content;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-scroll {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.table-view table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-view th,
+.table-view td {
+  padding: 5px 0 5px 28px;
+  border-bottom: 1px solid var(--grid);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table-view th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.table-view th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* Moments: the numbers that decided the game. */
+
+.moments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 28px;
+  margin-top: 18px;
+}
+
+.moment-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.moment-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.moment-unit {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.moment-text {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button.watch {
+  min-height: 38px;
+  margin-top: 12px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+}
+
+/* Many games: the progress, the number of games and the two charts. */
+
+.progress {
+  max-width: 34em;
+  height: 6px;
+  margin-top: 18px;
+  overflow: hidden;
+  background: var(--grid);
+  border-radius: 3px;
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.2s linear;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 24px;
+}
+
+.picker-title {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.chip:hover {
+  background: var(--grid);
+  border-color: var(--context);
+}
+
+.chip.current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.custom,
+.watch-any-row {
+  display: flex;
+  gap: 8px;
+}
+
+.custom input,
+.watch-any input {
+  flex: none;
+  width: 12.5em;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.custom .button,
+.watch-any .button {
+  min-height: 40px;
+  font-size: 0.92rem;
+}
+
+.charts {
+  margin-bottom: 24px;
+}
+
+.moments.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.watch-any {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--grid);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Replay: the card just drawn, the track and the controls. */
+
+.replay {
+  margin-bottom: 24px;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.card-face {
+  display: grid;
+  flex: none;
+  place-content: center;
+  gap: 6px;
+  width: 52px;
+  height: 72px;
+  background: var(--ink);
+  border-radius: 9px;
+}
+
+.card-face i {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.card-face.double i {
+  width: 22px;
+  height: 22px;
+}
+
+.card-face.character {
+  background: var(--slate);
+  border: 2px solid var(--context);
+}
+
+.card-face.character svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--ink);
+}
+
+/* No card: the start of the game, or a lost turn. */
+.card-face.none {
+  background: transparent;
+  border: 2px dashed var(--line);
+}
+
+.card-face .red { background: var(--red); }
+.card-face .orange { background: var(--orange); }
+.card-face .yellow { background: var(--yellow); }
+.card-face .green { background: var(--green); }
+.card-face .blue { background: var(--blue); }
+.card-face .purple { background: var(--purple); }
+
+.now-text {
+  min-width: 0;
+}
+
+.now-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-weight: 650;
+}
+
+.now-round {
+  color: var(--muted);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.now-line {
+  min-height: 1.5em;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.space.red { fill: var(--red); }
+.space.orange { fill: var(--orange); }
+.space.yellow { fill: var(--yellow); }
+.space.green { fill: var(--green); }
+.space.blue { fill: var(--blue); }
+.space.purple { fill: var(--purple); }
+
+.space.character {
+  fill: var(--slate);
+  stroke: var(--context);
+  stroke-width: 2;
+}
+
+.space.finish {
+  fill: var(--ink);
+}
+
+.shape {
+  fill: var(--ink);
+}
+
+/* Dark marks on a space: lose a turn, shortcut, finish. */
+.mark {
+  fill: var(--surface);
+  fill-opacity: 0.85;
+}
+
+.mark-line {
+  fill: none;
+  stroke: var(--surface);
+  stroke-opacity: 0.85;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-ahead {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 8;
+}
+
+.arrow-head {
+  fill: var(--ink);
+}
+
+.track-label {
+  fill: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.pawn {
+  transition: opacity 0.2s;
+}
+
+.pawn circle {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+
+.pawn text {
+  fill: var(--surface);
+  font-weight: 800;
+}
+
+/* The pawn that moves now. */
+.pawn.active circle {
+  fill: var(--accent);
+}
+
+.pawn.skipped {
+  opacity: 0.3;
+}
+
+.replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.scrub {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.move-count {
+  min-width: 8.5em;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 860px) {
+  .below {
+    grid-template-columns: 1fr;
+  }
+
+  .moments.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone */
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page {
+    padding-top: 32px;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .intro {
+    margin-bottom: 24px;
+  }
+
+  .seats {
+    gap: 12px;
+  }
+
+  .seat {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  input[type='text'] {
+    height: 46px;
+  }
+
+  .standing {
+    grid-template-columns: 28px 1fr auto;
+    row-gap: 6px;
+  }
+
+  .standing .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .axis-end {
+    margin-right: 0;
+  }
+
+  /* The main action takes one row. The other actions go two to a row. */
+  .actions .button {
+    flex: 1 1 40%;
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+
+  .actions .primary {
+    flex: 1 1 100%;
+    font-size: 1rem;
+  }
+
+  .moments,
+  .moments.four {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .custom {
+    flex: 1 1 100%;
+  }
+
+  .custom input,
+  .watch-any input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .watch-any-row {
+    flex: 1 1 100%;
+  }
+
+  .replay {
+    padding: 14px 12px;
+  }
+
+  .now {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-face {
+    width: 46px;
+    height: 64px;
+  }
+
+  /* Keep room for two lines. The track then stays in place when the words change. */
+  .now-line {
+    min-height: 3em;
+  }
+
+  .replay-controls .primary {
+    flex: 1 1 100%;
+  }
+
+  .replay-controls .compact {
+    flex: 1 1 0;
+    padding: 0 10px;
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  .narrow-only {
+    display: inline;
+  }
+
+  .move-count {
+    min-width: 0;
+  }
+}

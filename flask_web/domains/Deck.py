@@ -10,7 +10,9 @@ from flask_web.enums.ColorCount import ColorCount
 
 class Deck:
 
-    def __init__(self):
+    def __init__(self, rng=None):
+        # rng shuffles the cards. A seeded rng gives the same card order every time.
+        self.rng = rng if rng is not None else random
         self.i = 0
         self.cards = []
         self.shuffle()
@@ -37,7 +39,7 @@ class Deck:
 
     def shuffle(self):
         # print('SHUFFLE!!!', file=sys.stderr)
-        random.shuffle(self.cards)
+        self.rng.shuffle(self.cards)
 
     def number_of_cards(self):
         return len(self.cards)

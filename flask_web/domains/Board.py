@@ -174,3 +174,10 @@ class Board:
 
     def get_number_of_spaces(self):
         return len(self.spaces)
+
+    def get_character_position(self, character):
+        # Return the index of the space that shows this character.
+        for position, space in enumerate(self.spaces):
+            if (space.space_type == Type.character) & (space.character == character):
+                return position
+        return None
